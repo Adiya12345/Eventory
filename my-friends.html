@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventory - My Friends</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .sub-wrap { max-width: 980px; margin: 36px auto; padding: 0 20px; }
+        .sub-back { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; margin-bottom: 18px; border-radius: 25px; background: rgba(225, 224, 219, 0.14); border: 1px solid rgba(242, 232, 214, 0.72); color: #e6dfd5; text-decoration: none; font-family: Georgia, serif; font-size: 16px; box-shadow: 0 0 14px rgba(235, 222, 198, 0.28); }
+        .sub-box { background: rgba(116, 113, 101, 0.58); border: 1px solid rgba(242, 232, 214, 0.7); border-radius: 24px; overflow: hidden; box-shadow: 0 0 20px rgba(235, 220, 192, 0.34), 0 12px 26px rgba(0, 0, 0, 0.24); }
+        .sub-top { display: flex; align-items: center; gap: 14px; padding: 20px 28px; border-bottom: 1px solid rgba(235, 232, 223, 0.35); }
+        .sub-badge { width: 40px; height: 40px; border-radius: 50%; background: #e1e0db; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .sub-badge svg { width: 21px; height: 21px; stroke: #5c4936; }
+        .sub-top h1 { font-family: Georgia, serif; font-size: 30px; font-weight: 500; color: #f3ede4; margin: 0; }
+        .fr-bar { padding: 16px 28px; border-bottom: 1px solid rgba(235, 232, 223, 0.22); }
+        .fr-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 20px; border-radius: 25px; border: 1px solid #fffaf0; background: #e1e0db; color: #3b2d1d; font-family: Georgia, serif; font-size: 17px; cursor: pointer; box-shadow: 0 0 14px rgba(242, 230, 206, 0.35); }
+        .fr-btn svg { width: 16px; height: 16px; stroke: #5c4936; }
+        .fr-form { display: flex; flex-wrap: wrap; gap: 10px; padding: 14px 28px; border-bottom: 1px solid rgba(235, 232, 223, 0.22); background: rgba(59, 45, 29, 0.22); }
+        .fr-input { flex: 1 1 220px; padding: 10px 16px; border-radius: 22px; border: 1px solid #fffaf0; background: #e1e0db; color: #3b2d1d; font-size: 15px; outline: none; }
+        .sub-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 28px; border-bottom: 1px solid rgba(235, 232, 223, 0.22); font-family: Georgia, serif; font-size: 21px; color: #e6dfd5; }
+        .sub-row:last-child { border-bottom: none; }
+        .sub-left { display: inline-flex; align-items: center; gap: 14px; }
+        .fr-ava { width: 38px; height: 38px; border-radius: 50%; background: #e1e0db; color: #5c4936; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .fr-ava svg { width: 22px; height: 22px; }
+        .fr-heart { background: transparent; border: none; cursor: pointer; display: inline-flex; padding: 2px; }
+        .fr-heart svg { width: 19px; height: 19px; stroke: #dfd3c3; fill: none; }
+        .fr-heart.on svg { stroke: #d4a373; fill: #d4a373; }
+        .fr-num { width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: 'Segoe UI', sans-serif; font-size: 15px; font-weight: 600; color: #d8cfc4; background: rgba(59, 45, 29, 0.28); border: 1px solid rgba(235, 224, 206, 0.28); }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <a href="main.html" class="logo">Eventory</a>
+        <nav class="nav-links">
+            <a href="main.html">Главная</a>
+            <a href="calendar.html">Календарь</a>
+            <a href="search.html">Поиск</a>
+            <a href="favorites.html">Избранное</a>
+            <a href="profile.html" class="active">Профиль</a>
+        </nav>
+    </header>
+
+    <main class="sub-wrap">
+        <a href="profile.html" class="sub-back" onclick="if (history.length > 1) { history.back(); return false; }">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Назад</span>
+        </a>
+
+        <section class="sub-box">
+            <div class="sub-top">
+                <span class="sub-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <h1>My friends</h1>
+            </div>
+
+            <div class="fr-bar">
+                <button type="button" class="fr-btn" onclick="toggleFr()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <span>Add friends</span>
+                </button>
+            </div>
+
+            <form class="fr-form" id="frForm" onsubmit="addFr(event)" hidden>
+                <input type="text" id="frName" class="fr-input" placeholder="Имя друга..." required>
+                <button type="submit" class="fr-btn">Добавить</button>
+            </form>
+
+            <div id="frList">
+                <div class="sub-row">
+                    <div class="sub-left">
+                        <span class="fr-ava"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 19.5c0-3.3 3.4-5.5 7.5-5.5s7.5 2.2 7.5 5.5"/></svg></span>
+                        <span>Anel</span>
+                        <button type="button" class="fr-heart" onclick="this.classList.toggle('on')" aria-label="Избранное"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+                    </div>
+                    <span class="fr-num">2</span>
+                </div>
+
+                <div class="sub-row">
+                    <div class="sub-left">
+                        <span class="fr-ava"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 19.5c0-3.3 3.4-5.5 7.5-5.5s7.5 2.2 7.5 5.5"/></svg></span>
+                        <span>Erkezhan</span>
+                        <button type="button" class="fr-heart" onclick="this.classList.toggle('on')" aria-label="Избранное"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+                    </div>
+                    <span class="fr-num">3</span>
+                </div>
+
+                <div class="sub-row">
+                    <div class="sub-left">
+                        <span class="fr-ava"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 19.5c0-3.3 3.4-5.5 7.5-5.5s7.5 2.2 7.5 5.5"/></svg></span>
+                        <span>Azat</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function toggleFr() {
+            const f = document.getElementById("frForm");
+            f.hidden = !f.hidden;
+            if (!f.hidden) document.getElementById("frName").focus();
+        }
+        function addFr(e) {
+            e.preventDefault();
+            const inp = document.getElementById("frName");
+            const val = inp.value.trim();
+            if (!val) return;
+            const d = document.createElement("div");
+            d.className = "sub-row";
+            d.innerHTML = `<div class="sub-left"><span class="fr-ava"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 19.5c0-3.3 3.4-5.5 7.5-5.5s7.5 2.2 7.5 5.5"/></svg></span><span>${val.replace(/</g, "&lt;")}</span><button type="button" class="fr-heart" onclick="this.classList.toggle('on')"><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button></div>`;
+            document.getElementById("frList").appendChild(d);
+            inp.value = "";
+            document.getElementById("frForm").hidden = true;
+        }
+    </script>
+</body>
+</html>

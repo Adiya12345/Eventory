@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventory - Календарь</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="main.html" class="logo">Eventory</a>
+        <nav class="nav-links">
+            <a href="main.html">Главная</a>
+            <a href="calendar.html" class="active">Календарь</a>
+            <a href="search.html">Поиск</a>
+            <a href="favorites.html">Избранное</a>
+            <a href="profile.html">Профиль</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <h1 class="year-title">2026</h1>
+
+        <div class="selected-date-bar" id="selectedDateBar">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span id="selectedDateText">Нажми на любой день, чтобы выбрать дату</span>
+        </div>
+
+        <div class="months-grid" id="monthsGrid"></div>
+    </main>
+
+    <script>
+        const months = [
+            { name: "Январь", days: 31, startDay: 3 },
+            { name: "Февраль", days: 28, startDay: 6 },
+            { name: "Март", days: 31, startDay: 6 },
+            { name: "Апрель", days: 30, startDay: 2 },
+            { name: "Май", days: 31, startDay: 4 },
+            { name: "Июнь", days: 30, startDay: 0 },
+            { name: "Июль", days: 31, startDay: 2 },
+            { name: "Август", days: 31, startDay: 5 },
+            { name: "Сентябрь", days: 30, startDay: 1 },
+            { name: "Октябрь", days: 31, startDay: 3 },
+            { name: "Ноябрь", days: 30, startDay: 6 },
+            { name: "Декабрь", days: 31, startDay: 1 }
+        ];
+
+        const weekDays = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+        const grid = document.getElementById("monthsGrid");
+        const dateText = document.getElementById("selectedDateText");
+
+        months.forEach((month, mIndex) => {
+            const card = document.createElement("div");
+            card.className = "month-card";
+
+            const title = document.createElement("div");
+            title.className = "month-name";
+            title.textContent = month.name;
+            card.appendChild(title);
+
+            const daysGrid = document.createElement("div");
+            daysGrid.className = "days-grid";
+
+            weekDays.forEach(wd => {
+                const wdEl = document.createElement("span");
+                wdEl.className = "weekday-label";
+                wdEl.textContent = wd;
+                daysGrid.appendChild(wdEl);
+            });
+
+            for (let i = 0; i < month.startDay; i++) {
+                const empty = document.createElement("span");
+                empty.className = "empty-day";
+                daysGrid.appendChild(empty);
+            }
+
+            for (let d = 1; d <= month.days; d++) {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "day-btn";
+                btn.textContent = d;
+
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".day-btn.selected").forEach(el => {
+                        el.classList.remove("selected");
+                    });
+                    btn.classList.add("selected");
+
+                    const mm = String(mIndex + 1).padStart(2, "0");
+                    const dd = String(d).padStart(2, "0");
+                    dateText.textContent = `Выбрана дата: ${dd}.${mm}.2026 (${d} ${month.name.toLowerCase()})`;
+                });
+
+                daysGrid.appendChild(btn);
+            }
+
+            card.appendChild(daysGrid);
+            grid.appendChild(card);
+        });
+    </script>
+    
+</body>
+</html>

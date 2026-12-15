@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventory - Help &amp; Support</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .sub-wrap { max-width: 980px; margin: 36px auto; padding: 0 20px; }
+        .sub-back { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; margin-bottom: 18px; border-radius: 25px; background: rgba(225, 224, 219, 0.14); border: 1px solid rgba(242, 232, 214, 0.72); color: #e6dfd5; text-decoration: none; font-family: Georgia, serif; font-size: 16px; box-shadow: 0 0 14px rgba(235, 222, 198, 0.28); }
+        .sub-box { background: rgba(116, 113, 101, 0.58); border: 1px solid rgba(242, 232, 214, 0.7); border-radius: 24px; overflow: hidden; box-shadow: 0 0 20px rgba(235, 220, 192, 0.34), 0 12px 26px rgba(0, 0, 0, 0.24); }
+        .sub-top { display: flex; align-items: center; gap: 14px; padding: 20px 28px; border-bottom: 1px solid rgba(235, 232, 223, 0.35); }
+        .sub-badge { width: 40px; height: 40px; border-radius: 50%; background: #e1e0db; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .sub-badge svg { width: 21px; height: 21px; stroke: #5c4936; }
+        .sub-top h1 { font-family: Georgia, serif; font-size: 30px; font-weight: 500; color: #f3ede4; margin: 0; }
+        .sub-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 28px; border-bottom: 1px solid rgba(235, 232, 223, 0.22); font-family: Georgia, serif; font-size: 21px; color: #e6dfd5; }
+        .sub-row:last-child { border-bottom: none; }
+        .sub-left { display: inline-flex; align-items: center; gap: 16px; }
+        .sub-left svg { width: 22px; height: 22px; stroke: #dfd3c3; flex-shrink: 0; }
+        .sub-val { font-family: 'Segoe UI', sans-serif; font-size: 16px; color: #d8cfc4; padding: 5px 14px; border-radius: 18px; background: rgba(59, 45, 29, 0.28); border: 1px solid rgba(235, 224, 206, 0.28); }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <a href="main.html" class="logo">Eventory</a>
+        <nav class="nav-links">
+            <a href="main.html">Главная</a>
+            <a href="calendar.html">Календарь</a>
+            <a href="search.html">Поиск</a>
+            <a href="favorites.html">Избранное</a>
+            <a href="profile.html" class="active">Профиль</a>
+        </nav>
+    </header>
+
+    <main class="sub-wrap">
+        <a href="profile.html" class="sub-back" onclick="if (history.length > 1) { history.back(); return false; }">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Назад</span>
+        </a>
+
+        <section class="sub-box">
+            <div class="sub-top">
+                <span class="sub-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </span>
+                <h1>Help &amp; Support</h1>
+            </div>
+
+            <div class="sub-row">
+                <div class="sub-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                    <span>@eventory_kz</span>
+                </div>
+                <span class="sub-val">Instagram</span>
+            </div>
+
+            <div class="sub-row">
+                <div class="sub-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    <span>+ 7(777)***-**-**</span>
+                </div>
+                <span class="sub-val">WhatsApp</span>
+            </div>
+
+            <div class="sub-row">
+                <div class="sub-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                    <span>+ 7(777)***-**-**</span>
+                </div>
+                <span class="sub-val">Telegram</span>
+            </div>
+
+            <div class="sub-row">
+                <div class="sub-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <span>+ 7(777)***-**-**</span>
+                </div>
+                <span class="sub-val">Call</span>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventory - My Tickets</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="main.html" class="logo">Eventory</a>
+        <nav class="nav-links">
+            <a href="main.html">Главная</a>
+            <a href="calendar.html">Календарь</a>
+            <a href="search.html">Поиск</a>
+            <a href="favorites.html">Избранное</a>
+            <a href="profile.html" class="active">Профиль</a>
+        </nav>
+    </header>
+
+    <main class="main-content tickets-container">
+        <div class="page-title-row">
+            <span class="title-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
+                    <path d="M13 5v2"/>
+                    <path d="M13 17v2"/>
+                    <path d="M13 11v2"/>
+                </svg>
+            </span>
+            <h1>My tickets</h1>
+        </div>
+        
+    <main class="main-content">
+    <a href="profile.html" class="sub-back" onclick="if (history.length > 1) { history.back(); return false; }">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        <span>Назад</span>
+    </a>
+
+        <div class="ticket-card">
+            <div class="ticket-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
+                    <path d="M13 5v2"/>
+                    <path d="M13 17v2"/>
+                    <path d="M13 11v2"/>
+                </svg>
+                <span>Ticket</span>
+            </div>
+
+            <div class="ticket-details">
+                <p><strong>Билеты:</strong> Концерт певицы «Дора»</p>
+                <p><strong>Дата:</strong> 20.09.2026</p>
+                <p><strong>Адрес:</strong> г. Алматы, Motor Club, пр. Назарбаева, 50</p>
+            </div>
+
+            <div class="ticket-counter">
+                <button type="button" class="counter-btn" onclick="changeTicketCount(-1)" aria-label="Уменьшить">−</button>
+                <span id="ticketCount" class="counter-value">2</span>
+                <button type="button" class="counter-btn" onclick="changeTicketCount(1)" aria-label="Увеличить">+</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let count = 2;
+        function changeTicketCount(delta) {
+            count = Math.max(1, count + delta);
+            document.getElementById('ticketCount').textContent = count;
+        }
+    </script>
+</body>
+</html>

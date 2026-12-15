@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventory - Главная</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Eventory</div>
+        <nav>
+            <a href="main.html" class="active">Главная</a>
+            <a href="calendar.html">Календарь</a>
+            <a href="search.html">Поиск</a>
+            <a href="favorites.html">Избранное</a>
+            <a href="profile.html">Профиль</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="top-tabs">
+            <a href="#" class="big-tab">Events</a>
+            <a href="#" class="big-tab">Food</a>
+        </div>
+
+        <section class="categories-section">
+            <h2>Categories &rarr;</h2>
+            <div class="pills">
+                <a href="#" class="pill">
+                    <span>Music</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C5042" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                </a>
+                <a href="#" class="pill">
+                    <span>Art</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C5042" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="#5C5042"/><circle cx="17.5" cy="10.5" r=".5" fill="#5C5042"/><circle cx="8.5" cy="7.5" r=".5" fill="#5C5042"/><circle cx="6.5" cy="12.5" r=".5" fill="#5C5042"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                </a>
+                <a href="#" class="pill">
+                    <span>Food</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C5042" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+                </a>
+            </div>
+        </section>
+
+        <section class="events-section">
+            <h2>Popular near you &rarr;</h2>
+            <div class="cards-grid">
+                <div class="event-card">
+                    <div class="card-banner green-banner">
+                        <span class="heart-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#E6DFD5" stroke="#E6DFD5" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                        </span>
+                        <div class="banner-title">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E6DFD5" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                            <h3>КАЙРАТ VS ТОБОЛ</h3>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E6DFD5" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                        </div>
+                        <p class="banner-subtitle">Центральный стадион</p>
+                    </div>
+                    <p class="card-desc"><strong>13 сентября:</strong> На Центральном стадионе в 19:00 состоится матч между футбольными клубами «Кайрат» и «Тобол».</p>
+                </div>
+
+                <div class="event-card">
+                    <div class="card-banner purple-banner">
+                        <span class="heart-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#E6DFD5" stroke="#E6DFD5" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                        </span>
+                        <div class="banner-title">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E6DFD5" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                            <h3>DORA CONCERT</h3>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E6DFD5" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                        </div>
+                        <p class="banner-subtitle">Motor Club</p>
+                    </div>
+                    <p class="card-desc"><strong>20 сентября:</strong> В Алматы состоится сольный концерт исполнительницы Доры.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventory - Confidentiality</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .sub-wrap { max-width: 980px; margin: 36px auto; padding: 0 20px; }
+        .sub-back { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; margin-bottom: 18px; border-radius: 25px; background: rgba(225, 224, 219, 0.14); border: 1px solid rgba(242, 232, 214, 0.72); color: #e6dfd5; text-decoration: none; font-family: Georgia, serif; font-size: 16px; box-shadow: 0 0 14px rgba(235, 222, 198, 0.28); }
+        .sub-box { background: rgba(116, 113, 101, 0.58); border: 1px solid rgba(242, 232, 214, 0.7); border-radius: 24px; overflow: hidden; box-shadow: 0 0 20px rgba(235, 220, 192, 0.34), 0 12px 26px rgba(0, 0, 0, 0.24); }
+        .sub-top { display: flex; align-items: center; gap: 14px; padding: 20px 28px; border-bottom: 1px solid rgba(235, 232, 223, 0.35); }
+        .sub-badge { width: 40px; height: 40px; border-radius: 50%; background: #e1e0db; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .sub-badge svg { width: 21px; height: 21px; stroke: #5c4936; }
+        .sub-top h1 { font-family: Georgia, serif; font-size: 30px; font-weight: 500; color: #f3ede4; margin: 0; }
+        .sub-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 28px; border-bottom: 1px solid rgba(235, 232, 223, 0.22); font-family: Georgia, serif; font-size: 21px; color: #e6dfd5; }
+        .sub-row:last-child { border-bottom: none; }
+        .sub-left { display: inline-flex; align-items: center; gap: 16px; }
+        .sub-left svg { width: 22px; height: 22px; stroke: #dfd3c3; flex-shrink: 0; }
+        .sub-val { font-family: 'Segoe UI', sans-serif; font-size: 16px; color: #d8cfc4; padding: 5px 14px; border-radius: 18px; background: rgba(59, 45, 29, 0.28); border: 1px solid rgba(235, 224, 206, 0.28); }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <a href="main.html" class="logo">Eventory</a>
+        <nav class="nav-links">
+            <a href="main.html">Главная</a>
+            <a href="calendar.html">Календарь</a>
+            <a href="search.html">Поиск</a>
+            <a href="favorites.html">Избранное</a>
+            <a href="profile.html" class="active">Профиль</a>
+        </nav>
+    </header>
+
+    <main class="sub-wrap">
+        <a href="profile.html" class="sub-back" onclick="if (history.length > 1) { history.back(); return false; }">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Назад</span>
+        </a>
+
+        <section class="sub-box">
+            <div class="sub-top">
+                <span class="sub-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <h1>Confidentiality</h1>
+            </div>
+
+            <div class="sub-row">
+                <div class="sub-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+                    <span>Passcode &amp; Face ID</span>
+                </div>
+                <span class="sub-val">Enabled</span>
+            </div>
+
+            <div class="sub-row">
+                <div class="sub-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>
+                    <span>Login Email</span>
+                </div>
+                <span class="sub-val">user@eventory.kz</span>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

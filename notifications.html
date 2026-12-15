@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventory - Notifications</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .sub-wrap { max-width: 980px; margin: 36px auto; padding: 0 20px; }
+        .sub-box { background: rgba(116, 113, 101, 0.58); border: 1px solid rgba(242, 232, 214, 0.7); border-radius: 24px; overflow: hidden; box-shadow: 0 0 20px rgba(235, 220, 192, 0.34), 0 12px 26px rgba(0, 0, 0, 0.24); }
+        .sub-top { display: flex; align-items: center; gap: 14px; padding: 20px 28px; border-bottom: 1px solid rgba(235, 232, 223, 0.35); }
+        .sub-badge { width: 40px; height: 40px; border-radius: 50%; background: #e1e0db; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .sub-badge svg { width: 21px; height: 21px; stroke: #5c4936; }
+        .sub-top h1 { font-family: Georgia, serif; font-size: 30px; font-weight: 500; color: #f3ede4; margin: 0; }
+        .sub-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 28px; border-bottom: 1px solid rgba(235, 232, 223, 0.22); font-family: Georgia, serif; font-size: 21px; color: #e6dfd5; transition: background 0.2s ease; }
+        .sub-row:hover { background: rgba(255, 250, 240, 0.06); }
+        .sub-row:last-child { border-bottom: none; }
+        .sub-left { display: inline-flex; align-items: center; gap: 16px; }
+        .sub-left svg { width: 22px; height: 22px; stroke: #dfd3c3; flex-shrink: 0; }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <a href="main.html" class="logo">Eventory</a>
+        <nav class="nav-links">
+            <a href="main.html">Главная</a>
+            <a href="calendar.html">Календарь</a>
+            <a href="search.html">Поиск</a>
+            <a href="favorites.html">Избранное</a>
+            <a href="profile.html" class="active">Профиль</a>
+        </nav>
+    </header>
+
+    <main class="sub-wrap">
+        <a href="profile.html" class="sub-back" onclick="if (history.length > 1) { history.back(); return false; }">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Назад</span>
+        </a>
+
+        <section class="sub-box">
+            <div class="sub-top">
+                <span class="sub-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                </span>
+                <h1>Notifications</h1>
+            </div>
+
+            <div class="sub-row notif-toggle-row" onclick="toggleNotif(this)">
+                <div class="sub-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span>Event reminders</span>
+                </div>
+                <button type="button" class="sub-val notif-switch is-on" aria-pressed="true" onclick="event.stopPropagation(); toggleNotif(this.closest('.sub-row'))">On</button>
+            </div>
+
+            <div class="sub-row notif-toggle-row" onclick="toggleNotif(this)">
+                <div class="sub-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span>Friend invites</span>
+                </div>
+                <button type="button" class="sub-val notif-switch is-on" aria-pressed="true" onclick="event.stopPropagation(); toggleNotif(this.closest('.sub-row'))">On</button>
+            </div>
+
+            <div class="sub-row notif-toggle-row" onclick="toggleNotif(this)">
+                <div class="sub-left">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+                    <span>Ticket updates</span>
+                </div>
+                <button type="button" class="sub-val notif-switch is-on" aria-pressed="true" onclick="event.stopPropagation(); toggleNotif(this.closest('.sub-row'))">On</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function toggleNotif(row) {
+            if (!row) return;
+            const btn = row.querySelector(".notif-switch");
+            if (!btn) return;
+            const isNowOn = !btn.classList.contains("is-on");
+            btn.classList.toggle("is-on", isNowOn);
+            btn.classList.toggle("is-off", !isNowOn);
+            btn.setAttribute("aria-pressed", String(isNowOn));
+            btn.textContent = isNowOn ? "On" : "Off";
+        }
+    </script>
+</body>
+</html>

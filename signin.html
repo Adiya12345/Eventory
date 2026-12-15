@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eventory - Sign In</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+  <div class="auth-container">
+    <div class="logo">Eventory</div>
+    <h2 class="page-title">Sign in</h2>
+
+    <form action="main.html" onsubmit="return validateForm()">
+      <input type="text" class="input-field" placeholder="Email / account (English only)" 
+             pattern="[A-Za-z0-9@._-]+" title="Только английские буквы и цифры" required>
+      
+      <input type="password" id="passInput" class="input-field" placeholder="Password (max 8 chars)" 
+             maxlength="8" pattern="[A-Za-z0-9]+" title="Максимум 8 символов, латиница и цифры" required>
+      
+      <input type="password" id="confirmPassInput" class="input-field" placeholder="Confirm password" 
+             maxlength="8" pattern="[A-Za-z0-9]+" required>
+      
+      <button type="submit" class="submit-btn">Sign in</button>
+    </form>
+
+    <div class="social-btns">
+      <a href="main.html" class="social-btn">Apple ID</a>
+      <a href="main.html" class="social-btn">Google</a>
+    </div>
+  </div>
+
+  <script>
+    function validateForm() {
+      const pass = document.getElementById('passInput').value;
+      const confirmPass = document.getElementById('confirmPassInput').value;
+      if (pass !== confirmPass) {
+        alert("Пароли не совпадают!");
+        return false;
+      }
+      return true;
+    }
+  </script>
+</body>
+</html>
